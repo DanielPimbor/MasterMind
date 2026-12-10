@@ -20,7 +20,7 @@ int probalkozasok = 0;
 
 int oszesJatek = nyeresek + vesztesek;
 
-int winRate = (int)((double)nyeresek / oszesJatek * 100);
+int winRate = (int)((double)nyeresek * 100 / oszesJatek);
 
 List<string> tippek = new List<string>();
 
@@ -205,19 +205,32 @@ void Jatek()
         int ures = 0;
         int pont = 0;
 
+        List<string> maradek = new List<string>(szinKod); // a kód másolata
+
+        // 1. kör: teli körök (a megtalált színt kivesszük a másolatból)
         for (int i = 0; i < 4; i++)
         {
             if (tippek[i] == szinKod[i])
             {
                 teli++;
+                maradek.Remove(tippek[i]);
             }
-            else if (szinKod.Contains(tippek[i]))
+        }
+
+        // 2. kör: üres körök és pontok
+        for (int i = 0; i < 4; i++)
+        {
+            if (tippek[i] != szinKod[i])
             {
-                ures++;
-            }
-            else
-            {
-                pont++;
+                if (maradek.Contains(tippek[i]))
+                {
+                    ures++;
+                    maradek.Remove(tippek[i]);
+                }
+                else
+                {
+                    pont++;
+                }
             }
         }
 
