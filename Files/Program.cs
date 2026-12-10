@@ -26,6 +26,8 @@ List<string> tippek = new List<string>();
 
 List<string> szinKod = new List<string>();
 
+
+
 //--------------------------------------------------------------------------------
 
 
@@ -149,6 +151,7 @@ do
                         Console.Write(szin);
                         Console.Write(" ");
                     }
+                    Console.ForegroundColor = ConsoleColor.White;
                     break;
                 }
 
@@ -196,24 +199,41 @@ do
 
                 Console.ForegroundColor = ConsoleColor.White;
 
-                foreach (var tipp in tippek)
-                {
-                    if (szinKod.Contains(tipp))
-                    {
-                        if (szinKod.IndexOf(tipp) == tippek.IndexOf(tipp))
-                        {
-                            Console.Write("\u25CF "); // ● teli kör
-                        }
-                        else
-                        {
-                            Console.Write("\u25CB "); // ○ üres kör
-                        }
-                    }
+                //---------------------ELLENORZES--------------------------
 
+                int teli = 0;
+                int ures = 0;
+                int pont = 0;
+
+                for (int i = 0; i < 4; i++)
+                {
+                    if (tippek[i] == szinKod[i])
+                    {
+                        teli++;
+                    }
+                    else if (szinKod.Contains(tippek[i]))
+                    {
+                        ures++;
+                    }
                     else
                     {
-                        Console.Write("- ");
+                        pont++;
                     }
+                }
+
+                for (int i = 0; i < teli; i++)
+                {
+                    Console.Write("\u25CF "); // ● teli kör
+                }
+
+                for (int i = 0; i < ures; i++)
+                {
+                    Console.Write("\u25CB "); // ○ üres kör
+                }
+
+                for (int i = 0; i < pont; i++)
+                {
+                    Console.Write("\u2022 "); // • dot
                 }
 
                 if (tippek.SequenceEqual(szinKod)) //Akkor ad true értéket, ha a két sorozat elemei ugyanazok, ugyanabban a sorrendben.
@@ -223,6 +243,8 @@ do
                     nyeresek++;
                     break;
                 }
+
+                //---------------------------ELLENORZES VEGE--------------------------------
 
                 tippek.Clear();
 
@@ -240,9 +262,10 @@ do
             Console.WriteLine("p - piros, k - kék, z - zöld, s - sárga, l - lila, c - cián");
             Console.WriteLine("2. A titkos kód 4 színből áll.");
             Console.WriteLine("3. Összesen 10 próbálkozásod van kitalálni a kódot.");
-            Console.WriteLine("4. A teli kör azt jelenti, hogy a szín jó helyen van.");
-            Console.WriteLine("5. Az üres kör azt jelenti, hogy a szín szerepel a kódban, de rossz helyen van.");
-            Console.WriteLine("6. Ha mind a 4 színt eltalálod a megfelelő helyen, megnyered a játékot!");
+            Console.WriteLine("4. A teli kör azt jelenti, hogy egy szín jó helyen van.");
+            Console.WriteLine("5. Az üres kör azt jelenti, hogy egy szín szerepel a kódban, de rossz helyen van.");
+            Console.WriteLine("6. A pont azt jelenti, hogy egy szín NEM szerepel a kódban.");
+            Console.WriteLine("7. Ha mind a 4 színt eltalálod a megfelelő helyen, megnyered a játékot!");
             Console.WriteLine("==============================");
 
             NyomjBill();
@@ -262,6 +285,8 @@ do
             break;
 
         case 4:
+            Console.WriteLine("Készen állsz erre a szigetre merészkedni?");
+
             
             break;
 
