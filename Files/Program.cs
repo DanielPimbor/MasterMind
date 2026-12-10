@@ -285,6 +285,8 @@ do
 
     if (char.IsDigit(billentyu))
     {
+        // A billentyű karakter (pl. '3'), nem szám. Minden karakternek van belső kódja ('0' = 48, '1' = 49, '2' = 50, '3' = 51...).
+        // Ha kivonjuk belőle a '0'-t, megkapjuk a számértéket: '3' - '0' = 51 - 48 = 3
         valasztas = billentyu - '0';   // '3' karakterből 3-as szám lesz
     }
     else
@@ -303,16 +305,20 @@ do
         case 2:
             Torol();
 
+            Console.ForegroundColor = ConsoleColor.Magenta;
             Console.WriteLine("========== SZABÁLYOK ==========");
+            Console.ResetColor();
             Console.WriteLine("1. A játékban 6 különböző szín közül választhatsz.");
-            Console.WriteLine("p - piros, k - kék, z - zöld, s - sárga, l - lila, c - cián");
+            Console.WriteLine("(p - piros, k - kék, z - zöld, s - sárga, l - lila, c - cián)");
             Console.WriteLine("2. A titkos kód 4 színből áll.");
             Console.WriteLine("3. Összesen 10 próbálkozásod van kitalálni a kódot.");
             Console.WriteLine("4. A teli kör azt jelenti, hogy egy szín jó helyen van.");
             Console.WriteLine("5. Az üres kör azt jelenti, hogy egy szín szerepel a kódban, de rossz helyen van.");
             Console.WriteLine("6. A pont azt jelenti, hogy egy szín NEM szerepel a kódban.");
             Console.WriteLine("7. Ha mind a 4 színt eltalálod a megfelelő helyen, megnyered a játékot!");
+            Console.ForegroundColor = ConsoleColor.Magenta;
             Console.WriteLine("==============================");
+            Console.ResetColor();
 
             NyomjBill();
 
@@ -339,6 +345,8 @@ do
             break;
 
         case 0:
+            Torol();
+
             break;
     }
 
