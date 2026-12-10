@@ -32,16 +32,34 @@ List<string> szinKod = new List<string>();
 
 
 // ----------------------------------- Metodusok -----------------------------------
-
+void Logo()
+{
+    Console.ForegroundColor = ConsoleColor.Cyan;
+    Console.WriteLine(@"
+╔══════════════════════════════════════════════════════════════════╗
+║                                                                  ║
+║   __  __    _    ____ _____ _____ ____  __  __ ___ _   _ ____    ║
+║  |  \/  |  / \  / ___|_   _| ____|  _ \|  \/  |_ _| \ | |  _ \   ║
+║  | |\/| | / _ \ \___ \ | | |  _| | |_) | |\/| || ||  \| | | | |  ║
+║  | |  | |/ ___ \ ___) || | | |___|  _ <| |  | || || |\  | |_| |  ║
+║  |_|  |_/_/   \_\____/ |_| |_____|_| \_\_|  |_|___|_| \_|____/   ║
+║                                                                  ║
+╚══════════════════════════════════════════════════════════════════╝");
+    Console.ResetColor();
+}
 void Menu()
 {
-    Konzol.Cim("FŐMENÜ");
-    Console.WriteLine("[1] Játék indítása");
-    Console.WriteLine("[2] Szabályok");
-    Console.WriteLine("[3] Statisztika");
-    Console.WriteLine("[4] Extra");
-    Console.WriteLine("[0] Kilépés");
-    Console.Write("Választás: ");
+    Console.ForegroundColor = ConsoleColor.Green;
+    Console.WriteLine("╔══════════════════════════════════╗");
+    Console.WriteLine("║             FŐMENÜ               ║");
+    Console.WriteLine("╠══════════════════════════════════╣");
+    Console.WriteLine("║  [1]  Játék indítása             ║");
+    Console.WriteLine("║  [2]  Szabályok                  ║");
+    Console.WriteLine("║  [3]  Statisztika                ║");
+    Console.WriteLine("║  [4]  Extra                      ║");
+    Console.WriteLine("║  [0]  Kilépés                    ║");
+    Console.WriteLine("╚══════════════════════════════════╝");
+    Console.ResetColor();
 }
 
 
@@ -73,19 +91,7 @@ void valtozokClear()
 
 Torol();
 
-Console.ForegroundColor = ConsoleColor.Cyan;
-Console.WriteLine("""
-╔══════════════════════════════════════════════════════════════════╗
-║   ◆  __  __    _    ____ _____ _____ ____  __  __ ___ _   _ ____ ║
-║     |  \/  |  / \  / ___|_   _| ____|  _ \|  \/  |_ _| \ | |  _ \║
-║     | |\/| | / _ \ \___ \ | | |  _| | |_) | |\/| || ||  \| | | | ║
-║     | |  | |/ ___ \ ___) || | | |___|  _ <| |  | || || |\  | |_| ║
-║     |_|  |_/_/   \_\____/ |_| |_____|_| \_\_|  |_|___|_| \_|____/║
-╚══════════════════════════════════════════════════════════════════╝
-""");
-Console.ResetColor();
-
-Console.WriteLine("Üdvözöllek a Mastermind projektemben!");
+Logo();
 
 NyomjBill();
 
@@ -95,16 +101,24 @@ do
 
     Menu();
 
-    if (!int.TryParse(Console.ReadLine(), out valasztas))
-    {
-        valasztas = -1;  // érvénytelen érték, így a default ág fut le, és nem lép ki
-    }
-    Console.WriteLine();
+    char billentyu = Console.ReadKey(true).KeyChar;
 
+    if (char.IsDigit(billentyu))
+    {
+        valasztas = billentyu - '0';   // '3' karakterből 3-as szám lesz
+    }
+    else
+    {
+        valasztas = -1;                // érvénytelen billentyű, nem lép ki
+    }
+
+    Console.WriteLine();
 
     switch (valasztas)
     {
         case 1:
+
+            Torol();
 
             valtozokClear();
 
@@ -157,7 +171,7 @@ do
 
                 probalkozasok++;
 
-                Console.WriteLine($"\n{probalkozasok}. probalkozás");
+                Console.WriteLine($"{probalkozasok}. probalkozás");
 
                 if(probalkozasok == 10)
                 {
@@ -257,6 +271,8 @@ do
             break;
 
         case 2:
+            Torol();
+
             Console.WriteLine("========== SZABÁLYOK ==========");
             Console.WriteLine("1. A játékban 6 különböző szín közül választhatsz.");
             Console.WriteLine("p - piros, k - kék, z - zöld, s - sárga, l - lila, c - cián");
@@ -273,6 +289,8 @@ do
             break;
 
         case 3:
+            Torol();
+
             Console.WriteLine("========== STATISZTIKA ==========");
             Console.WriteLine($"Összes játék: {oszesJatek}");
             Console.WriteLine($"Nyert: {nyeresek}");
@@ -285,9 +303,9 @@ do
             break;
 
         case 4:
-            Console.WriteLine("Készen állsz erre a szigetre merészkedni?");
+            Torol();
 
-            
+
             break;
 
         case 0:
