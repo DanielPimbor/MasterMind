@@ -93,6 +93,16 @@ void valtozokClear()
     probalkozasok = 0;
 }
 
+//CIMSZIN
+
+void Cim(string szoveg)
+{
+    Console.ForegroundColor = ConsoleColor.Magenta;
+    Console.WriteLine(szoveg);
+    Console.ResetColor();
+}
+
+
 // ------------------MAGA A JÁTÉK ---------------------------------------
 
 void Jatek()
@@ -142,8 +152,6 @@ void Jatek()
             foreach (var szin in szinKod)
             {
                 Konzol.Szinvaltas(szin);
-                Console.Write(szin);
-                Console.Write(" ");
             }
             Console.ForegroundColor = ConsoleColor.White;
             break;
@@ -151,14 +159,23 @@ void Jatek()
 
         probalkozasok++;
 
-        Console.WriteLine($"{probalkozasok}. probalkozás");
+        Cim($"======== {probalkozasok}. probalkozás ========\n");
 
         if (probalkozasok == 10)
         {
-            Console.WriteLine("Vigyázz játékos, ez az utolsó próbálkozásod!");
+            Console.ForegroundColor= ConsoleColor.Red;
+            Console.WriteLine("\u001b[3m!!!!!Vigyázz játékos, ez az utolsó próbálkozásod!!!!!\n");
+            Console.ResetColor();
         }
 
-        Console.WriteLine("Tippelj 4 színt! (p, k, z, s, l, c)\n[visszamenü - 0]");
+        Console.Write("Tippelj 4 színt! (");
+        Konzol.Szinvaltas("p   ");
+        Konzol.Szinvaltas("k   ");
+        Konzol.Szinvaltas("z   ");
+        Konzol.Szinvaltas("s   ");
+        Konzol.Szinvaltas("l   ");
+        Konzol.Szinvaltas("c");
+        Console.WriteLine(")\n");
 
 
         for (int i = 0; i < 4; i++)
@@ -305,10 +322,8 @@ do
         case 2:
             Torol();
 
-            Console.ForegroundColor = ConsoleColor.Magenta;
-            Console.WriteLine("========== SZABÁLYOK ==========");
-            Console.ResetColor();
-            Console.WriteLine("1. A játékban 6 különböző szín közül választhatsz.");
+            Cim("========== SZABÁLYOK ==========");
+            Console.WriteLine("\n1. A játékban 6 különböző szín közül választhatsz.");
             Console.WriteLine("(p - piros, k - kék, z - zöld, s - sárga, l - lila, c - cián)");
             Console.WriteLine("2. A titkos kód 4 színből áll.");
             Console.WriteLine("3. Összesen 10 próbálkozásod van kitalálni a kódot.");
@@ -316,9 +331,8 @@ do
             Console.WriteLine("5. Az üres kör azt jelenti, hogy egy szín szerepel a kódban, de rossz helyen van.");
             Console.WriteLine("6. A pont azt jelenti, hogy egy szín NEM szerepel a kódban.");
             Console.WriteLine("7. Ha mind a 4 színt eltalálod a megfelelő helyen, megnyered a játékot!");
-            Console.ForegroundColor = ConsoleColor.Magenta;
-            Console.WriteLine("==============================");
-            Console.ResetColor();
+            Console.WriteLine("8. FONTOS: Játék közben a 0-ával tudsz visszalépni.\n");
+            Cim("==============================");
 
             NyomjBill();
 
@@ -327,12 +341,12 @@ do
         case 3:
             Torol();
 
-            Console.WriteLine("========== STATISZTIKA ==========");
-            Console.WriteLine($"Összes játék: {oszesJatek}");
+            Cim("========== STATISZTIKA ========");
+            Console.WriteLine($"\nÖsszes játék: {oszesJatek}");
             Console.WriteLine($"Nyert: {nyeresek}");
             Console.WriteLine($"Vesztett: {vesztesek}");
-            Console.WriteLine($"Nyertesség: {winRate}%");
-            Console.WriteLine("==============================");
+            Console.WriteLine($"Nyertesség: {winRate}%\n");
+            Cim("==============================");
 
             NyomjBill();
 

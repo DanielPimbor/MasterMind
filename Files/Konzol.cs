@@ -2,13 +2,6 @@
 // Használd nyugodtan! Hogy BELÜL hogyan működik, azt a D blokkban tanuljuk.
 static class Konzol
 {
-    public static void Cim(string szoveg)
-    {
-        Console.ForegroundColor = ConsoleColor.Magenta;
-        Console.WriteLine($"═══ {szoveg} ═══");
-        Console.ResetColor();
-    }
-
     public static void Siker(string szoveg)
     {
         Console.ForegroundColor = ConsoleColor.Green;
@@ -30,38 +23,33 @@ static class Konzol
         Console.ResetColor();
     }
 
-    public static void Dontetlen(string szoveg)
-    {
-        Console.ForegroundColor = ConsoleColor.Yellow;
-        Console.WriteLine($"{szoveg}");
-        Console.ResetColor();
-    }
-
     public static void Szinvaltas(string szoveg)
     {
-        if (szoveg == "p")
+        if (szoveg.Contains("p"))
         {
             Console.ForegroundColor = ConsoleColor.Red;
         }
-        else if (szoveg == "z")
+        else if (szoveg.Contains("z"))
         {
             Console.ForegroundColor = ConsoleColor.Green;
         }
-        else if (szoveg == "k")
+        else if (szoveg.Contains("k"))
         {
             Console.ForegroundColor = ConsoleColor.Blue;
         }
-        else if (szoveg == "s")
+        else if (szoveg.Contains("s"))
         {
             Console.ForegroundColor = ConsoleColor.Yellow;
         }
-        else if (szoveg == "l")
+        else if (szoveg.Contains("l"))
         {
             Console.ForegroundColor = ConsoleColor.Magenta;
         }
-        else if (szoveg == "c")
+        else if (szoveg.Contains("c"))
         {
             Console.ForegroundColor = ConsoleColor.Cyan;
         }
+        Console.Write(szoveg);
+        Console.ResetColor();
     }
 }
