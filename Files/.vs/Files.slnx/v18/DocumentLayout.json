@@ -3,8 +3,12 @@
   "WorkspaceRootPath": "C:\\Users\\PimborDaniel\\Documents\\GitHub\\MasterMind\\Files\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{C015AD87-5CC5-40BA-8E90-68B363F7A240}|Files.csproj|c:\\users\\pimbordaniel\\documents\\github\\mastermind\\files\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C015AD87-5CC5-40BA-8E90-68B363F7A240}|Files.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{2F970C77-2ABF-C92C-B51C-921A647CDFA6}|Files.csproj|c:\\users\\pimbordaniel\\documents\\github\\mastermind\\files\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2F970C77-2ABF-C92C-B51C-921A647CDFA6}|Files.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2F970C77-2ABF-C92C-B51C-921A647CDFA6}|Files.csproj|c:\\users\\pimbordaniel\\documents\\github\\mastermind\\files\\konzol.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2F970C77-2ABF-C92C-B51C-921A647CDFA6}|Files.csproj|solutionrelative:konzol.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -14,11 +18,24 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 2,
           "Children": [
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Konzol.cs",
+              "DocumentMoniker": "C:\\Users\\PimborDaniel\\Documents\\GitHub\\MasterMind\\Files\\Konzol.cs",
+              "RelativeDocumentMoniker": "Konzol.cs",
+              "ToolTip": "C:\\Users\\PimborDaniel\\Documents\\GitHub\\MasterMind\\Files\\Konzol.cs",
+              "RelativeToolTip": "Konzol.cs",
+              "ViewState": "AgIAAB0AAAAAAAAAAAAIwDkAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-10T06:29:26.758Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -28,7 +45,7 @@
               "RelativeDocumentMoniker": "Program.cs",
               "ToolTip": "C:\\Users\\PimborDaniel\\Documents\\GitHub\\MasterMind\\Files\\Program.cs",
               "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAACsAAAAAAAAAAAAUwEkAAAAYAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-07T07:23:25.501Z",
               "EditorCaption": ""

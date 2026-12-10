@@ -59,9 +59,9 @@ static class Konzol
         {
             Console.ForegroundColor = ConsoleColor.Magenta;
         }
-        else if (szoveg == "r")
+        else if (szoveg == "c")
         {
-            Console.ForegroundColor = ConsoleColor.DarkMagenta;
+            Console.ForegroundColor = ConsoleColor.Cyan;
         }
     }
 }

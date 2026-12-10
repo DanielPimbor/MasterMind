@@ -2,13 +2,15 @@
 
 // 1-piros, 2-kék, 3-zöld, 4-sárga, 5-lila, 6-rózsaszín
 
-//----------------------------------- Változók -----------------------------------
-
 using System.Reflection.Metadata;
 
-int valasztas;
+using System.Text;
 
-string jelszo = "1245";
+Console.OutputEncoding = Encoding.UTF8;
+
+//----------------------------------- Változók -----------------------------------
+
+int valasztas;
 
 int nyeresek = 0;  
 
@@ -69,6 +71,18 @@ void valtozokClear()
 
 Torol();
 
+Console.ForegroundColor = ConsoleColor.Cyan;
+Console.WriteLine("""
+╔══════════════════════════════════════════════════════════════════╗
+║   ◆  __  __    _    ____ _____ _____ ____  __  __ ___ _   _ ____ ║
+║     |  \/  |  / \  / ___|_   _| ____|  _ \|  \/  |_ _| \ | |  _ \║
+║     | |\/| | / _ \ \___ \ | | |  _| | |_) | |\/| || ||  \| | | | ║
+║     | |  | |/ ___ \ ___) || | | |___|  _ <| |  | || || |\  | |_| ║
+║     |_|  |_/_/   \_\____/ |_| |_____|_| \_\_|  |_|___|_| \_|____/║
+╚══════════════════════════════════════════════════════════════════╝
+""");
+Console.ResetColor();
+
 Console.WriteLine("Üdvözöllek a Mastermind projektemben!");
 
 NyomjBill();
@@ -119,20 +133,35 @@ do
                 }
                 else if (szin == 6)
                 {
-                    szinKod.Add("r");
+                    szinKod.Add("c");
                 }
             }
 
             do 
             {
+                if (probalkozasok == 10)
+                {
+                    Console.WriteLine("Vesztettél!");
+                    Console.WriteLine($"A színkód:");
+                    foreach (var szin in szinKod)
+                    {
+                        Konzol.Szinvaltas(szin);
+                        Console.Write(szin);
+                        Console.Write(" ");
+                    }
+                    break;
+                }
+
                 probalkozasok++;
+
+                Console.WriteLine($"\n{probalkozasok}. probalkozás");
 
                 if(probalkozasok == 10)
                 {
                     Console.WriteLine("Vigyázz játékos, ez az utolsó próbálkozásod!");
                 }
 
-                Console.WriteLine("Tippelj 4 színt! (p, k, z, s, l, r)");
+                Console.WriteLine("Tippelj 4 színt! (p, k, z, s, l, c)");
 
 
                 for (int i = 0; i < 4; i++)
@@ -142,7 +171,7 @@ do
                     char tipp = char.ToLower(Console.ReadKey(true).KeyChar);
 
                     if (tipp == 'p' || tipp == 'k' || tipp == 'z' ||
-                        tipp == 's' || tipp == 'l' || tipp == 'r')
+                        tipp == 's' || tipp == 'l' || tipp == 'c')
                     {
                         tippek.Add(tipp.ToString());
                         Console.WriteLine(tipp);
@@ -154,12 +183,16 @@ do
                     }
                 }
 
+                Console.WriteLine();
+
                 foreach (var tipp in tippek)
                 {
                     Konzol.Szinvaltas(tipp);
                     Console.Write(tipp);
                     Console.Write(" ");
                 }
+
+                Console.WriteLine();
 
                 Console.ForegroundColor = ConsoleColor.White;
 
@@ -169,21 +202,32 @@ do
                     {
                         if (szinKod.IndexOf(tipp) == tippek.IndexOf(tipp))
                         {
-                            Console.Write("● "); // teli kör
+                            Console.Write("\u25CF "); // ● teli kör
                         }
                         else
                         {
-                            Console.Write("○ "); // üres kör
+                            Console.Write("\u25CB "); // ○ üres kör
                         }
+                    }
+
+                    else
+                    {
+                        Console.Write("- ");
                     }
                 }
 
                 if (tippek.SequenceEqual(szinKod)) //Akkor ad true értéket, ha a két sorozat elemei ugyanazok, ugyanabban a sorrendben.
                 {
+                    Console.WriteLine();
                     Konzol.Siker("Gratulálok! Kitaláltad a kódot!");
                     nyeresek++;
                     break;
                 }
+
+                tippek.Clear();
+
+                Console.WriteLine();
+
             } while (true);
 
 
@@ -193,7 +237,7 @@ do
         case 2:
             Console.WriteLine("========== SZABÁLYOK ==========");
             Console.WriteLine("1. A játékban 6 különböző szín közül választhatsz.");
-            Console.WriteLine("p - piros, k - kék, z - zöld, s - sárga, l - lila, r - rózsaszín");
+            Console.WriteLine("p - piros, k - kék, z - zöld, s - sárga, l - lila, c - cián");
             Console.WriteLine("2. A titkos kód 4 színből áll.");
             Console.WriteLine("3. Összesen 10 próbálkozásod van kitalálni a kódot.");
             Console.WriteLine("4. A teli kör azt jelenti, hogy a szín jó helyen van.");
@@ -218,32 +262,7 @@ do
             break;
 
         case 4:
-            Console.WriteLine("\x1B[3mOlvasd el a szabályokat!\nKeresd meg az - A - magánhangzókat!\nHa helyes a jelszavad,\nÜres zsebed nem marad!\n\x1B[0m");
-            Console.WriteLine("Segítség: s'O,r:s?Z.á-M*O/k\n");
-            Console.WriteLine("3 tipped lehet, s ha rosszul tippelsz, elveszíted fejed!\n");
-
-            Console.Write("Add meg a titkos jelszót: ");
-            string beirtJelszo = Console.ReadLine();
-
-            int n = 3;
-
-            if (beirtJelszo == jelszo)
-            {
-                Torol();
-
-                Console.WriteLine("");
-
-            }
-            else
-            {
-                Console.WriteLine($"Hibás jelszó! {n-1} tipped maradt.");
-                if (n == 0)
-                {
-                    Console.WriteLine("Egy tipped sem maradt hátra, \n Száműzlek a játékomból!");
-                    valasztas = 0;
-                }
-            }
-
+            
             break;
 
         case 0:
