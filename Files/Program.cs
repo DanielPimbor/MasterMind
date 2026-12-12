@@ -18,10 +18,6 @@ int vesztesek = 0;
 
 int probalkozasok = 0;
 
-int oszesJatek = nyeresek + vesztesek;
-
-int winRate = (int)((double)nyeresek * 100 / oszesJatek);
-
 List<string> tippek = new List<string>();
 
 List<string> szinKod = new List<string>();
@@ -208,7 +204,6 @@ void Jatek()
         foreach (var tipp in tippek)
         {
             Konzol.Szinvaltas(tipp);
-            Console.Write(tipp);
             Console.Write(" ");
         }
 
@@ -340,6 +335,14 @@ do
 
         case 3:
             Torol();
+
+            int oszesJatek = nyeresek + vesztesek;
+            int winRate = 0;
+
+            if (oszesJatek > 0)
+            {
+                winRate = (int)((double)nyeresek * 100 / oszesJatek);
+            }
 
             Cim("========== STATISZTIKA ========");
             Console.WriteLine($"\nÖsszes játék: {oszesJatek}");
