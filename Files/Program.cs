@@ -22,6 +22,7 @@ List<string> tippek = new List<string>();
 
 List<string> szinKod = new List<string>();
 
+string rang = "";
 
 
 //--------------------------------------------------------------------------------
@@ -101,7 +102,7 @@ void Cim(string szoveg)
 
 // ------------------MAGA A JÁTÉK ---------------------------------------
 
-void Jatek()
+void Jatek(int maxProba)
 {
 
     Torol();
@@ -141,7 +142,7 @@ void Jatek()
 
     do
     {
-        if (probalkozasok == 10)
+        if (probalkozasok == maxProba)
         {
             Console.WriteLine("Vesztettél!");
             Console.WriteLine($"A színkód:");
@@ -311,7 +312,7 @@ do
     switch (valasztas)
     {
         case 1:
-            Jatek();
+            Jatek(10); // 10 próbálkozás
             break;
 
         case 2:
@@ -358,6 +359,47 @@ do
         case 4:
             Torol();
 
+            Console.WriteLine("Köszöntelek az EXTRA játékmódban!");
+            Console.WriteLine("Itt a rangod alapján fogsz játszani: (pl. Nood, Pro, Hacker)");
+
+            if (nyeresek >= 10)
+            {
+                rang = "Hacker";
+
+            }
+            else if (nyeresek >= 5)
+            {
+                rang = "Pro";
+            }
+            else
+            {
+                rang = "Nood";
+            }
+
+            Console.WriteLine();
+            Console.WriteLine("Nyomj meg egy billentyűt a játékhoz...");
+            Console.ReadKey(true);
+
+            Torol();
+
+            Console.WriteLine("A rangod: " + rang);
+
+            if (rang == "Hacker")
+            {
+                Console.WriteLine("4 próbálkozási lehetőséged van.");
+                Jatek(4); // 4 próbálkozás
+            }
+            else if (rang == "Pro")
+            {
+                Console.WriteLine("6 próbálkozási lehetőséged van.");
+                Jatek(6); // 6 próbálkozás
+            }
+            else
+            {
+                Console.WriteLine("8 próbálkozási lehetőséged van.");
+                Jatek(8); // 8 próbálkozás
+            }
+
 
             break;
 
@@ -368,3 +410,6 @@ do
     }
 
 } while (valasztas != 0);
+
+
+// ÖTLET: te talalod ki a szint es a gep kitalalja ki a szintet, es a gep kitalalja a te szintedet.
