@@ -59,7 +59,6 @@ void Menu()
     Kozepre("║  [1]  Játék indítása             ║");
     Kozepre("║  [2]  Szabályok                  ║");
     Kozepre("║  [3]  Statisztika                ║");
-    Kozepre("║  [4]  Extra                      ║");
     Kozepre("║  [0]  Kilépés                    ║");
     Kozepre("╚══════════════════════════════════╝");
     Console.ResetColor();
@@ -314,10 +313,6 @@ do
         case 1:
             Torol();
 
-            Console.WriteLine("Köszöntelek a játékban!");
-            Console.WriteLine("A rangod alapján fogsz játszani: (pl. Nood, Pro, Hacker)");
-            Console.WriteLine("Ha csak most kezdesz, a rangod: Noob");
-
             if (nyeresek >= 10)
             {
                 rang = "Hacker";
@@ -329,8 +324,16 @@ do
             }
             else
             {
-                rang = "Nood";
+                rang = "Noob";
             }
+
+            Cim("================= Köszöntelek a játékban! ===================");
+            Console.WriteLine();
+            Console.WriteLine("A rangod alapján fogsz játszani: (pl. Noob, Pro, Hacker)");
+            Console.WriteLine();
+            Console.Write("Rangod:");
+            Konzol.Rang(rang);
+            Console.WriteLine();
 
             Console.WriteLine();
             Console.WriteLine("Nyomj meg egy billentyűt a játékhoz...");
@@ -338,7 +341,8 @@ do
 
             Torol();
 
-            Console.WriteLine("A rangod: " + rang);
+            Console.WriteLine("A rangod: ");
+            Konzol.Rang(rang);
 
             if (rang == "Hacker")
             {
@@ -396,11 +400,6 @@ do
             Cim("==============================");
 
             NyomjBill();
-
-            break;
-
-        case 4:
-
 
             break;
 

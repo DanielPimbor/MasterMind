@@ -52,4 +52,22 @@ static class Konzol
         Console.Write(szoveg);
         Console.ResetColor();
     }
+
+    public static void Rang(string szoveg)
+    {
+        if (szoveg.Contains("Noob"))
+        {
+            Console.ForegroundColor = ConsoleColor.Green;
+        }
+        else if (szoveg.Contains("Pro"))
+        {
+            Console.ForegroundColor = ConsoleColor.Red;
+        }
+        else if (szoveg.Contains("Hacker"))
+        {
+            Console.ForegroundColor = ConsoleColor.Magenta;
+        }
+        Console.Write(szoveg);
+        Console.ResetColor();
+    }
 }
