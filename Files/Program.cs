@@ -192,6 +192,13 @@ void Jatek(int maxProba)
                 return;
             }
 
+            else if (tipp == '-')
+            {
+                i -= 2;
+                tippek.Remove(tippek[i+1]);
+                Console.WriteLine();
+            }
+
             else
             {
                 Console.WriteLine("Érvénytelen szín! Próbáld újra.");
@@ -329,7 +336,7 @@ do
 
             Cim("================= Köszöntelek a játékban! ===================");
             Console.WriteLine();
-            Console.WriteLine("A rangod alapján fogsz játszani: (pl. Noob, Pro, Hacker)");
+            Console.WriteLine("A rangod alapján fogsz játszani: (pl. Noob - 10 próbálkozás, Pro - 8 próbálkozás, Hacker - 6 próbálkozás)");
             Console.WriteLine();
             Console.Write("Rangod:");
             Konzol.Rang(rang);
@@ -346,13 +353,13 @@ do
 
             if (rang == "Hacker")
             {
-                Console.WriteLine("4 próbálkozási lehetőséged van.");
-                Jatek(4); // 4 próbálkozás
+                Console.WriteLine("6 próbálkozási lehetőséged van.");
+                Jatek(6); // 6 próbálkozás
             }
             else if (rang == "Pro")
             {
-                Console.WriteLine("6 próbálkozási lehetőséged van.");
-                Jatek(6); // 6 próbálkozás
+                Console.WriteLine("8 próbálkozási lehetőséged van.");
+                Jatek(8); // 8 próbálkozás
             }
             else
             {
@@ -366,15 +373,15 @@ do
             Torol();
 
             Cim("========== SZABÁLYOK ==========");
-            Console.WriteLine("\n1. A játékban 6 különböző szín közül választhatsz.");
-            Console.WriteLine("(p - piros, k - kék, z - zöld, s - sárga, l - lila, c - cián)");
-            Console.WriteLine("2. A titkos kód 4 színből áll.");
-            Console.WriteLine("3. Összesen 10 próbálkozásod van kitalálni a kódot.");
-            Console.WriteLine("4. A teli kör azt jelenti, hogy egy szín jó helyen van.");
-            Console.WriteLine("5. Az üres kör azt jelenti, hogy egy szín szerepel a kódban, de rossz helyen van.");
-            Console.WriteLine("6. A pont azt jelenti, hogy egy szín NEM szerepel a kódban.");
-            Console.WriteLine("7. Ha mind a 4 színt eltalálod a megfelelő helyen, megnyered a játékot!");
-            Console.WriteLine("8. FONTOS: Játék közben a 0-ával tudsz visszalépni.\n");
+            Console.WriteLine("\n\n1. A játékban 6 különböző szín közül választhatsz.\n");
+            Console.WriteLine("(p - piros, k - kék, z - zöld, s - sárga, l - lila, c - cián)\n");
+            Console.WriteLine("2. A titkos kód 4 színből áll.\n");
+            Console.WriteLine("3. Több nyereség - Nagyobb rang\n");
+            Console.WriteLine("4. A teli kör azt jelenti, hogy egy szín jó helyen van.\n");
+            Console.WriteLine("5. Az üres kör azt jelenti, hogy egy szín szerepel a kódban, de rossz helyen van.\n");
+            Console.WriteLine("6. A pont azt jelenti, hogy egy szín NEM szerepel a kódban.\n");
+            Console.WriteLine("7. Ha mind a 4 színt eltalálod a megfelelő helyen, megnyered a játékot!\n");
+            Console.WriteLine("8. FONTOS: Játék közben a 0-ával tudsz visszalépni, - jellel pedig egy tippet visszalépni.\n\n");
             Cim("==============================");
 
             NyomjBill();
@@ -393,10 +400,10 @@ do
             }
 
             Cim("========== STATISZTIKA ========");
-            Console.WriteLine($"\nÖsszes játék: {oszesJatek}");
-            Console.WriteLine($"Nyert: {nyeresek}");
-            Console.WriteLine($"Vesztett: {vesztesek}");
-            Console.WriteLine($"Nyertesség: {winRate}%\n");
+            Console.WriteLine($"\n\nÖsszes játék: {oszesJatek}\n");
+            Console.WriteLine($"Nyert: {nyeresek}\n");
+            Console.WriteLine($"Vesztett: {vesztesek}\n");
+            Console.WriteLine($"Nyertesség: {winRate}%\n\n");
             Cim("==============================");
 
             NyomjBill();
