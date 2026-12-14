@@ -312,7 +312,50 @@ do
     switch (valasztas)
     {
         case 1:
-            Jatek(10); // 10 próbálkozás
+            Torol();
+
+            Console.WriteLine("Köszöntelek a játékban!");
+            Console.WriteLine("A rangod alapján fogsz játszani: (pl. Nood, Pro, Hacker)");
+            Console.WriteLine("Ha csak most kezdesz, a rangod: Noob");
+
+            if (nyeresek >= 10)
+            {
+                rang = "Hacker";
+
+            }
+            else if (nyeresek >= 5)
+            {
+                rang = "Pro";
+            }
+            else
+            {
+                rang = "Nood";
+            }
+
+            Console.WriteLine();
+            Console.WriteLine("Nyomj meg egy billentyűt a játékhoz...");
+            Console.ReadKey(true);
+
+            Torol();
+
+            Console.WriteLine("A rangod: " + rang);
+
+            if (rang == "Hacker")
+            {
+                Console.WriteLine("4 próbálkozási lehetőséged van.");
+                Jatek(4); // 4 próbálkozás
+            }
+            else if (rang == "Pro")
+            {
+                Console.WriteLine("6 próbálkozási lehetőséged van.");
+                Jatek(6); // 6 próbálkozás
+            }
+            else
+            {
+                Console.WriteLine("10 próbálkozási lehetőséged van.");
+                Jatek(10); // 10 próbálkozás
+            }
+
             break;
 
         case 2:
@@ -357,48 +400,6 @@ do
             break;
 
         case 4:
-            Torol();
-
-            Console.WriteLine("Köszöntelek az EXTRA játékmódban!");
-            Console.WriteLine("Itt a rangod alapján fogsz játszani: (pl. Nood, Pro, Hacker)");
-
-            if (nyeresek >= 10)
-            {
-                rang = "Hacker";
-
-            }
-            else if (nyeresek >= 5)
-            {
-                rang = "Pro";
-            }
-            else
-            {
-                rang = "Nood";
-            }
-
-            Console.WriteLine();
-            Console.WriteLine("Nyomj meg egy billentyűt a játékhoz...");
-            Console.ReadKey(true);
-
-            Torol();
-
-            Console.WriteLine("A rangod: " + rang);
-
-            if (rang == "Hacker")
-            {
-                Console.WriteLine("4 próbálkozási lehetőséged van.");
-                Jatek(4); // 4 próbálkozás
-            }
-            else if (rang == "Pro")
-            {
-                Console.WriteLine("6 próbálkozási lehetőséged van.");
-                Jatek(6); // 6 próbálkozás
-            }
-            else
-            {
-                Console.WriteLine("8 próbálkozási lehetőséged van.");
-                Jatek(8); // 8 próbálkozás
-            }
 
 
             break;
